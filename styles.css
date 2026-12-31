@@ -2,40 +2,41 @@
    Design Tokens — Light (default) & Dark Theme
    ========================================================================== */
 :root {
-  --bg: #f6f8fb;
+  --bg: #faf8f5;
   --bg-alt: #ffffff;
   --surface: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --surface-code: #0f172a;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --surface-subtle: #f3efe8;
+  --surface-code: #0c0c10;
+  --border: #e5dfd5;
+  --border-strong: #cfc6b8;
 
-  --text: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text: #121216;
+  --text-secondary: #44403c;
+  --text-muted: #78716c;
 
-  --accent: #0f766e;
-  --accent-bright: #0d9488;
-  --accent-soft: #ccfbf1;
-  --accent-tint: rgba(13, 148, 136, 0.1);
+  --accent: #a16207;
+  --accent-bright: #ca8a04;
+  --accent-soft: rgba(202, 138, 4, 0.14);
+  --accent-tint: rgba(202, 138, 4, 0.1);
 
   --amber: #b45309;
   --amber-soft: #fef3c7;
 
-  --indigo: #334155;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 24px 54px -18px rgba(15, 23, 42, 0.2);
+  --indigo: #44403c;
+  --shadow-sm: 0 1px 2px rgba(18, 18, 22, 0.05);
+  --shadow-md: 0 14px 34px -14px rgba(18, 18, 22, 0.14);
+  --shadow-lg: 0 28px 60px -20px rgba(18, 18, 22, 0.22);
 
-  --header-bg: rgba(246, 248, 251, 0.85);
-  --grid-dot: rgba(15, 23, 42, 0.06);
+  --header-bg: rgba(250, 248, 245, 0.86);
+  --grid-dot: rgba(161, 98, 7, 0.12);
 
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -44,33 +45,33 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #0b1120;
-  --bg-alt: #0f172a;
-  --surface: #131c31;
-  --surface-subtle: #1b263d;
-  --surface-code: #080d18;
-  --border: #24324c;
-  --border-strong: #334666;
+  --bg: #09090d;
+  --bg-alt: #0e0e14;
+  --surface: #14141c;
+  --surface-subtle: #1c1c26;
+  --surface-code: #07070a;
+  --border: #272734;
+  --border-strong: #3a3a4d;
 
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text: #f5f2eb;
+  --text-secondary: #cbc5b9;
+  --text-muted: #938d82;
 
-  --accent: #2dd4bf;
-  --accent-bright: #14b8a6;
-  --accent-soft: rgba(45, 212, 191, 0.14);
-  --accent-tint: rgba(45, 212, 191, 0.12);
+  --accent: #e5c158;
+  --accent-bright: #d4af37;
+  --accent-soft: rgba(212, 175, 55, 0.14);
+  --accent-tint: rgba(212, 175, 55, 0.11);
 
   --amber: #fbbf24;
   --amber-soft: rgba(251, 191, 36, 0.14);
 
-  --indigo: #cbd5e1;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 28px 60px -20px rgba(0, 0, 0, 0.72);
+  --indigo: #a8a29e;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 18px 40px -16px rgba(0, 0, 0, 0.68);
+  --shadow-lg: 0 30px 68px -22px rgba(0, 0, 0, 0.85);
 
-  --header-bg: rgba(11, 17, 32, 0.84);
-  --grid-dot: rgba(148, 163, 184, 0.08);
+  --header-bg: rgba(9, 9, 13, 0.84);
+  --grid-dot: rgba(212, 175, 55, 0.11);
 }
 
 /* ==========================================================================
@@ -426,22 +427,22 @@ html[data-theme="dark"] .icon-moon {
 }
 
 .btn--primary {
-  background: #0f766e;
+  background: linear-gradient(135deg, #ca8a04, #a16207);
   color: #ffffff;
-  box-shadow: 0 6px 18px -6px rgba(15, 118, 110, 0.45);
+  box-shadow: 0 8px 24px -6px rgba(202, 138, 4, 0.45);
 }
 
 .btn--primary:hover {
-  background: #115e59;
+  background: linear-gradient(135deg, #d99b0a, #b45309);
 }
 
 html[data-theme="dark"] .btn--primary {
-  background: #14b8a6;
-  color: #06211e;
+  background: linear-gradient(135deg, #e5c158, #c59b27);
+  color: #09090d;
 }
 
 html[data-theme="dark"] .btn--primary:hover {
-  background: #2dd4bf;
+  background: linear-gradient(135deg, #f0d06c, #d4af37);
 }
 
 .btn--secondary {
@@ -517,6 +518,38 @@ html[data-theme="dark"] .btn--primary:hover {
   font-size: 1.08rem;
   color: var(--text-secondary);
   max-width: 58ch;
+}
+
+.hero__epigraph {
+  margin: 1.35rem 0 0;
+  padding: 0.9rem 1.15rem;
+  border-left: 2px solid var(--accent-bright);
+  background: var(--accent-tint);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  max-width: 56ch;
+}
+
+.hero__epigraph p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.hero__epigraph span {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  margin-left: 0.35rem;
+}
+
+.hero__epigraph small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
 
 .hero__cta-row {

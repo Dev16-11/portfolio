@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -21,10 +21,12 @@
         var saved = localStorage.getItem("portfolio-theme");
         if (saved === "dark" || saved === "light") {
           document.documentElement.setAttribute("data-theme", saved);
-        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        } else {
           document.documentElement.setAttribute("data-theme", "dark");
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
     })();
   </script>
 </head>
@@ -111,6 +113,11 @@
           </h1>
 
           <p class="hero__bio" id="hero-bio"></p>
+
+          <blockquote class="hero__epigraph">
+            <p>“There are no facts, only interpretations.” <span>— Friedrich Nietzsche</span></p>
+            <small>My edge as a Data Analyst &amp; QA Engineer: verify the data before anyone interprets it.</small>
+          </blockquote>
 
           <div class="hero__cta-row">
             <a href="#projects" class="btn btn--primary">Explore Case Studies</a>
