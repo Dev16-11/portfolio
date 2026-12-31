@@ -1,17 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Analyst Portfolio · Former QA Engineer</title>
+  <title>Dev Parab — Data Analyst, AI/ML & QA Engineer</title>
   <meta
     name="description"
-    content="Portfolio showcasing Data Analytics projects, SQL/Python/BI skills, and a software QA foundation in data quality and validation."
+    content="Portfolio of Dev Parab — B.Tech IT (9.40 CGPA, Indus University, Ahmedabad). Data Analyst, AI/ML & QA Engineer building reliable data pipelines, dashboards, and ML systems."
   />
+  <meta property="og:title" content="Dev Parab — Data Analyst, AI/ML & QA Engineer" />
+  <meta
+    property="og:description"
+    content="Explore Dev Parab's projects, interactive developer terminal, GitHub repositories, and recruiter-ready summary."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -19,7 +27,7 @@
     (function () {
       try {
         var saved = localStorage.getItem("portfolio-theme");
-        if (saved === "dark" || saved === "light") {
+        if (saved === "light" || saved === "dark") {
           document.documentElement.setAttribute("data-theme", saved);
         } else {
           document.documentElement.setAttribute("data-theme", "dark");
@@ -32,42 +40,46 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <div id="template-banner" class="template-banner" role="region" aria-label="Template notice" hidden>
-    <div class="container template-banner__inner">
-      <span class="template-banner__dot" aria-hidden="true"></span>
-      <p id="template-banner-text"></p>
-      <button type="button" id="dismiss-banner" class="template-banner__close" aria-label="Dismiss preview notice">
-        ×
-      </button>
-    </div>
-  </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Home">
-        <span class="brand__mark" id="brand-initials">YN</span>
+        <span class="brand__mark" id="brand-initials">DP</span>
         <span class="brand__meta">
-          <span class="brand__name" id="brand-name">Your Name</span>
-          <span class="brand__role">Data Analyst · QA</span>
+          <span class="brand__name" id="brand-name">Dev Parab</span>
+          <span class="brand__role" id="brand-role">Data · AI/ML · QA</span>
         </span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
+        <a href="#terminal">Terminal</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#github">GitHub</a>
+        <a href="#timeline">Timeline</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
         <button
           type="button"
+          id="recruiter-toggle"
+          class="btn btn--sm btn--recruiter"
+          aria-pressed="false"
+          title="Switch to clean Recruiter Mode"
+        >
+          <span class="recruiter-dot" aria-hidden="true"></span>
+          <span>Recruiter Mode</span>
+        </button>
+
+        <button
+          type="button"
           id="theme-toggle"
           class="icon-btn"
           aria-label="Toggle color theme"
-          title="Toggle light/dark mode"
+          title="Toggle dark/light mode"
         >
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -78,7 +90,7 @@
           </svg>
         </button>
 
-        <a id="nav-resume-btn" class="btn btn--sm btn--outline" href="#contact">Resume</a>
+        <a id="nav-resume-btn" class="btn btn--sm btn--outline" href="assets/resume.pdf" download>Resume</a>
 
         <button
           type="button"
@@ -98,6 +110,24 @@
     </div>
   </header>
 
+  <!-- Dedicated Recruiter Mode View -->
+  <section id="recruiter-view" class="recruiter-view" hidden aria-label="Recruiter Mode">
+    <div class="container">
+      <div class="recruiter-banner">
+        <div>
+          <p class="eyebrow">Recruiter Mode Active</p>
+          <h2>Concise Hiring Summary — Dev Parab</h2>
+        </div>
+        <div class="recruiter-banner__actions">
+          <a id="recruiter-resume-btn" class="btn btn--primary" href="assets/resume.pdf" download>Download Resume (PDF)</a>
+          <button type="button" id="exit-recruiter-btn" class="btn btn--outline">Exit Recruiter Mode</button>
+        </div>
+      </div>
+
+      <div class="recruiter-grid" id="recruiter-grid"></div>
+    </div>
+  </section>
+
   <main id="main">
     <!-- Hero -->
     <section class="hero section">
@@ -105,23 +135,24 @@
         <div class="hero__content reveal">
           <div class="status-pill">
             <span class="status-pill__dot" aria-hidden="true"></span>
-            <span id="hero-availability">Open to Data Analyst Roles</span>
+            <span id="hero-availability">Open to Data Analyst &amp; Software Roles (Editable)</span>
           </div>
 
+          <p class="hero__intro">Hi, I'm <strong id="hero-name">Dev Parab</strong></p>
           <h1 class="hero__title" id="hero-headline">
-            Data Analyst turning QA rigor into trustworthy business insights.
+            Building Reliable Data &amp; AI Experiences Through Code.
           </h1>
+
+          <p class="hero__interests">
+            Focused on <span id="hero-typing" class="hero__typing"></span><span class="typing-cursor" aria-hidden="true"></span>
+          </p>
 
           <p class="hero__bio" id="hero-bio"></p>
 
-          <blockquote class="hero__epigraph">
-            <p>“There are no facts, only interpretations.” <span>— Friedrich Nietzsche</span></p>
-            <small>My edge as a Data Analyst &amp; QA Engineer: verify the data before anyone interprets it.</small>
-          </blockquote>
-
           <div class="hero__cta-row">
-            <a href="#projects" class="btn btn--primary">Explore Case Studies</a>
-            <a href="#contact" class="btn btn--secondary" id="hero-secondary-cta">Get in Touch</a>
+            <a href="#projects" class="btn btn--primary">View Projects</a>
+            <a id="hero-resume-cta" href="assets/resume.pdf" download class="btn btn--secondary">Download Resume</a>
+            <a href="#contact" class="btn btn--outline">Contact Me</a>
           </div>
 
           <div class="hero__meta">
@@ -130,141 +161,169 @@
           </div>
         </div>
 
-        <aside class="hero__panel reveal" aria-label="Analyst profile snapshot">
+        <!-- Subtle Animated Engineering Visual -->
+        <aside class="hero__panel reveal" aria-label="Engineering profile card">
           <div class="snapshot-card">
             <div class="snapshot-card__header">
               <div class="snapshot-card__identity">
                 <div class="avatar-frame" id="avatar-frame"></div>
                 <div>
-                  <p class="snapshot-card__name" id="snapshot-name">Your Name</p>
-                  <p class="snapshot-card__role" id="snapshot-role">Data Analyst · Former QA Engineer</p>
+                  <p class="snapshot-card__name" id="snapshot-name">Dev Parab</p>
+                  <p class="snapshot-card__role" id="snapshot-role">Data Analyst · AI/ML &amp; QA Engineer</p>
                 </div>
               </div>
-              <span class="qa-pass-badge" id="snapshot-status">PASS</span>
+              <span class="qa-pass-badge">B.Tech IT · 9.40</span>
             </div>
 
-            <div class="code-ribbon">
-              <span class="code-ribbon__prompt">&gt;_</span>
-              <code id="snapshot-assertion">assert null_rate &lt; 0.01</code>
+            <div class="code-ribbon" aria-hidden="true">
+              <span class="code-ribbon__prompt">$</span>
+              <code>pipeline.validate(null_rate &lt; 0.01) &amp;&amp; model.evaluate()</code>
             </div>
 
             <div class="snapshot-stats" id="snapshot-stats"></div>
 
-            <div class="snapshot-bars">
-              <div class="snapshot-bars__head">
-                <span>Capability Snapshot</span>
-                <span class="mono-muted">self-assessed</span>
-              </div>
-              <div id="snapshot-bars-list" class="bars-list"></div>
+            <div class="arch-pulse" aria-hidden="true">
+              <div class="arch-node"><span>SQL / ETL</span></div>
+              <div class="arch-line"><span></span></div>
+              <div class="arch-node"><span>Python / ML</span></div>
+              <div class="arch-line"><span></span></div>
+              <div class="arch-node"><span>QA Verified</span></div>
             </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- About & QA -> DA Bridge -->
-    <section class="section section--alt" id="about">
+    <!-- Interactive Developer Terminal -->
+    <section class="section section--alt" id="terminal">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">About &amp; Career Edge</p>
-          <h2>Why a QA background makes a sharper Data Analyst</h2>
+          <p class="eyebrow">Interactive Console</p>
+          <h2>Developer Terminal</h2>
           <p class="section-lead">
-            Most analysts focus on building charts. Coming from QA means I also question the pipeline,
-            test edge cases, and validate metric accuracy before decisions get made.
+            Type a command (<kbd>help</kbd>, <kbd>about</kbd>, <kbd>skills</kbd>, <kbd>projects</kbd>,
+            <kbd>education</kbd>, <kbd>contact</kbd>, <kbd>clear</kbd>) or click a quick command below.
           </p>
         </div>
 
-        <div class="about-grid">
-          <div class="about-story card reveal" id="about-paragraphs"></div>
-
-          <div class="bridge-panel card reveal">
-            <div class="bridge-panel__header">
-              <div>
-                <p class="bridge-panel__eyebrow">Interactive Translation Matrix</p>
-                <h3>QA Discipline → Analytics Impact</h3>
-              </div>
-              <span class="mono-chip">click any row</span>
+        <div class="terminal-window reveal" id="terminal-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
             </div>
-
-            <div class="bridge-list" id="bridge-list" role="tablist" aria-label="QA to Data Analyst skill translation"></div>
-
-            <div class="bridge-detail" id="bridge-detail" role="tabpanel" aria-live="polite"></div>
+            <span class="terminal-title">dev@portfolio:~</span>
+            <div class="terminal-quick">
+              <button type="button" class="term-chip" data-cmd="help">help</button>
+              <button type="button" class="term-chip" data-cmd="about">about</button>
+              <button type="button" class="term-chip" data-cmd="skills">skills</button>
+              <button type="button" class="term-chip" data-cmd="projects">projects</button>
+              <button type="button" class="term-chip" data-cmd="education">education</button>
+              <button type="button" class="term-chip" data-cmd="contact">contact</button>
+            </div>
           </div>
+
+          <div class="terminal-output" id="terminal-output" role="log" aria-live="polite"></div>
+
+          <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+            <label for="terminal-input" class="terminal-prompt">dev@portfolio:~$</label>
+            <input
+              id="terminal-input"
+              type="text"
+              placeholder="Type 'help' and press Enter..."
+              spellcheck="false"
+              aria-label="Terminal command input"
+            />
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-head section-head--row reveal">
-          <div>
-            <p class="eyebrow">Skills &amp; Toolkit</p>
-            <h2>Analytics depth backed by quality engineering</h2>
-          </div>
-          <div class="filter-bar" id="skill-filters" role="tablist" aria-label="Filter skills by category"></div>
-        </div>
-
-        <div class="skills-layout">
-          <div class="skills-grid" id="skills-grid"></div>
-
-          <aside class="card chart-card reveal" aria-label="Skill profile chart">
-            <div class="chart-card__head">
-              <h3>Profile Balance</h3>
-              <span class="mono-muted" id="skill-chart-count">10 skills</span>
-            </div>
-            <p class="chart-card__sub">Hover a bar or filter categories to inspect focus areas.</p>
-            <div id="skill-svg-chart" class="svg-chart-wrap"></div>
-            <div class="legend-row">
-              <span><i class="legend-dot legend-dot--core"></i>Core</span>
-              <span><i class="legend-dot legend-dot--proficient"></i>Proficient</span>
-              <span><i class="legend-dot legend-dot--working"></i>Working</span>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section class="section section--alt" id="projects">
+    <!-- Project Showcase -->
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-head section-head--row reveal">
           <div>
             <p class="eyebrow">Featured Work</p>
-            <h2>Case studies &amp; data-quality projects</h2>
+            <h2>Project Showcase &amp; Case Studies</h2>
             <p class="section-lead">
-              Click any project to inspect the problem, approach, SQL/Python snippet, QA checks applied, and chart.
+              Filter by technology or open any project for the full architecture, challenges, and results.
             </p>
           </div>
-          <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by tool"></div>
+          <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects"></div>
         </div>
 
         <div class="projects-grid" id="projects-grid"></div>
       </div>
     </section>
 
-    <!-- Experience, Education & Certifications -->
-    <section class="section" id="experience">
+    <!-- Interactive Skills -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Technical Stack</p>
+            <h2>Interactive Skills</h2>
+            <p class="section-lead">
+              Organized by engineering domain — no arbitrary percentages, only tools used in real work.
+            </p>
+          </div>
+          <div class="filter-bar" id="skill-filters" role="tablist" aria-label="Filter skills by category"></div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Live GitHub Integration -->
+    <section class="section" id="github">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Open Source &amp; Code</p>
+            <h2>Live GitHub Activity</h2>
+            <p class="section-lead">
+              Fetched live from the GitHub public API for <code id="gh-username-label">Dev16-11</code>.
+            </p>
+          </div>
+          <a
+            id="gh-profile-btn"
+            href="https://github.com/Dev16-11"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--sm btn--outline"
+          >
+            View GitHub Profile ↗
+          </a>
+        </div>
+
+        <div id="github-repos-grid" class="github-grid">
+          <div class="card github-state">Loading public repositories…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Career Timeline -->
+    <section class="section section--alt" id="timeline">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Background</p>
-          <h2>Experience, certifications &amp; education</h2>
+          <h2>Education &amp; Career Timeline</h2>
         </div>
 
         <div class="background-grid">
           <div class="reveal">
-            <h3 class="subhead">Career Timeline</h3>
+            <h3 class="subhead">Experience</h3>
             <div class="timeline" id="experience-timeline"></div>
           </div>
 
           <div class="side-stack reveal">
             <div>
-              <h3 class="subhead">Certifications &amp; Learning</h3>
-              <div class="stack-list" id="certifications-list"></div>
-            </div>
-            <div>
               <h3 class="subhead">Education</h3>
               <div class="stack-list" id="education-list"></div>
+            </div>
+            <div>
+              <h3 class="subhead">Certifications</h3>
+              <div class="stack-list" id="certifications-list"></div>
             </div>
           </div>
         </div>
@@ -272,15 +331,14 @@
     </section>
 
     <!-- Contact -->
-    <section class="section section--alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-card card reveal">
           <div class="contact-card__info">
-            <p class="eyebrow">Let's Connect</p>
-            <h2>Hiring for a Data Analyst?</h2>
+            <p class="eyebrow">Get in Touch</p>
+            <h2>Let's build something reliable.</h2>
             <p class="section-lead">
-              I'm actively looking for entry-to-mid Data Analyst, Product Analyst, or BI roles where strong SQL,
-              curiosity, and a QA data-validation mindset add immediate value.
+              Reach out for Data Analyst, AI/ML, or Software QA opportunities — or connect on GitHub and LinkedIn.
             </p>
 
             <div class="email-copy-box">
@@ -296,8 +354,8 @@
             <div class="email-copy-box" id="contact-phone-box">
               <div>
                 <span class="email-copy-box__label">Phone</span>
-                <a id="contact-phone-link" class="email-copy-box__value" href="tel:7016529571">
-                  7016529571
+                <a id="contact-phone-link" class="email-copy-box__value" href="tel:+917016529571">
+                  +91 7016529571
                 </a>
               </div>
               <button type="button" id="copy-phone-btn" class="btn btn--sm btn--outline">Copy</button>
@@ -307,8 +365,8 @@
           </div>
 
           <form class="contact-form" id="contact-form" novalidate>
-            <h3>Send a quick message</h3>
-            <p class="form-note">Opens your default email client pre-filled — no server required for free hosting.</p>
+            <h3>Send a message</h3>
+            <p class="form-note">Validates your input and opens your default email client pre-filled.</p>
 
             <div class="field">
               <label for="sender-name">Your name</label>
@@ -326,12 +384,12 @@
                 id="sender-message"
                 name="message"
                 rows="4"
-                placeholder="Hi! We're hiring a Data Analyst and would love to chat about..."
+                placeholder="Hi Dev, we'd love to discuss an opportunity..."
                 required
               ></textarea>
             </div>
 
-            <button type="submit" class="btn btn--primary btn--full">Compose Email</button>
+            <button type="submit" class="btn btn--primary btn--full">Send Message</button>
             <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -341,15 +399,19 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p id="footer-copy">© 2026 Your Name · Built for free static hosting (GitHub Pages ready)</p>
+      <p id="footer-copy">© 2026 Dev Parab</p>
       <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
+        <a href="#terminal">Terminal</a>
         <a href="#projects">Projects</a>
-        <a href="#top">Back to top ↑</a>
+        <a href="#skills">Skills</a>
+        <a href="#github">GitHub</a>
+        <a href="#timeline">Timeline</a>
       </div>
     </div>
   </footer>
+
+  <!-- Back to Top -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑</button>
 
   <!-- Case Study Modal -->
   <div class="modal" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -361,11 +423,8 @@
           <h2 id="modal-title"></h2>
           <p class="modal__subtitle" id="modal-subtitle"></p>
         </div>
-        <button type="button" class="icon-btn modal__close" id="modal-close-btn" aria-label="Close case study">
-          ×
-        </button>
+        <button type="button" class="icon-btn modal__close" id="modal-close-btn" aria-label="Close case study">×</button>
       </div>
-
       <div class="modal__body" id="modal-body"></div>
     </div>
   </div>
