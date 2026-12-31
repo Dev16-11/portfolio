@@ -47,7 +47,6 @@ window.PORTFOLIO_DATA = {
 
   skillCategories: [
     "All",
-    "Frontend Development",
     "Backend Development",
     "Database Management",
     "Programming Languages",
@@ -57,18 +56,6 @@ window.PORTFOLIO_DATA = {
   ],
 
   skills: [
-    {
-      name: "HTML5 & CSS3",
-      category: "Frontend Development",
-      icon: "layout",
-      description: "Responsive layouts, semantic markup, CSS variables, and accessible UI."
-    },
-    {
-      name: "JavaScript (ES6+)",
-      category: "Frontend Development",
-      icon: "code",
-      description: "Interactive DOM interfaces, async API integration, and client-side validation."
-    },
     {
       name: "Uvicorn & Gunicorn",
       category: "Backend Development",
