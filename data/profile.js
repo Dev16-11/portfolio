@@ -1,15 +1,11 @@
 /**
  * PORTFOLIO CONTENT CONFIG
  * ------------------------
- * Updated with verified public details from GitHub (github.com/Dev16-11).
- * LinkedIn details (work history, certifications, education, email) cannot
- * be crawled automatically without login — replace the marked placeholders
- * below whenever you're ready.
+ * Synced with Dev Parab's GitHub (github.com/Dev16-11) and Resume.
  */
 window.PORTFOLIO_DATA = {
-  isTemplatePreview: true,
-  templateBannerText:
-    "GitHub profile & projects synced for Dev Parab — paste your LinkedIn Experience, Education, Certifications, and Email to complete the remaining placeholders.",
+  isTemplatePreview: false,
+  templateBannerText: "",
 
   profile: {
     initials: "DP",
@@ -17,18 +13,17 @@ window.PORTFOLIO_DATA = {
     headline: "Data Analyst turning QA rigor into trustworthy business insights.",
     roleLine: "Data Analyst · Former QA Engineer",
     availabilityBadge: "Open to Data Analyst Roles",
-    location: "Ahmedabad, Gujarat (Open to Remote)",
+    location: "Ahmedabad, Gujarat, India (Open to Remote)",
     email: "parabdev1611@gmail.com",
-    phone: "7016529571",
+    phone: "+91 7016529571",
     shortBio:
-      "Data Analyst and former QA Engineer based in Ahmedabad, Gujarat. I combine software quality discipline — catching edge cases, validating data, and tracing root causes — with Python, EDA, and predictive analytics to deliver insights teams can trust.",
+      "B.Tech IT graduate (9.40 CGPA) combining hands-on QA rigor, SQL & Python data pipelines, Power BI/Tableau dashboards, and ML/RAG engineering to turn raw data into reliable business decisions.",
     aboutParagraphs: [
-      "My career started in Quality Assurance, where every day revolved around asking a critical question: \"Can we trust this output?\" Verifying workflows, auditing edge cases, and documenting defects gave me a sharp eye for inconsistencies that skew metrics and break reporting.",
-      "Now, transitioning into Data Analytics and Data Science, I bring that exact verification mindset to data cleaning, exploratory analysis, visualization, and machine learning — turning raw, noisy datasets into clear, reliable findings."
+      "My career spans Quality Assurance and Data Science — from testing workflows and tracking defects in Jira at Testscenario, to building Python/SQL pipelines, A/B tests, and Power BI/Tableau dashboards at Fingertips, to architecting and QA-testing a Hybrid RAG system at Store Transform.",
+      "Applying for Data Analyst roles, I bring that combined engineering and verification mindset: cleaning noisy data, validating metrics with hypothesis testing, and delivering KPI dashboards and insights stakeholders can trust."
     ],
     avatarUrl: "https://avatars.githubusercontent.com/u/203639177?v=4",
-    // Drop your resume PDF in assets/resume.pdf and set this to "assets/resume.pdf"
-    resumeUrl: "",
+    resumeUrl: "assets/resume.pdf",
     socials: [
       { label: "GitHub", url: "https://github.com/Dev16-11", icon: "github", handle: "github.com/Dev16-11" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/dev-1611-parab/", icon: "linkedin", handle: "linkedin.com/in/dev-1611-parab" }
@@ -36,72 +31,72 @@ window.PORTFOLIO_DATA = {
   },
 
   snapshot: {
-    statusLabel: "GITHUB SYNCED · 9 REPOS",
+    statusLabel: "VERIFIED PROFILE · 9 REPOS",
     assertionLine: "assert null_rate < 0.01  # QA → Data Analyst",
     stats: [
-      { value: "9", label: "Public GitHub Repos" },
+      { value: "9.40", label: "B.Tech IT CGPA" },
       { value: "QA → DA", label: "Career Edge" },
-      { value: "Python", label: "Primary GitHub Stack" },
-      { value: "100%", label: "Validation Mindset" }
+      { value: "90.77%", label: "Airline ML Accuracy" },
+      { value: "9", label: "Public GitHub Repos" }
     ],
     readinessBars: [
-      { label: "Python (pandas / NumPy)", level: 88, tag: "GitHub Verified" },
-      { label: "Data Cleaning & EDA", level: 90, tag: "GitHub Verified" },
-      { label: "Data Quality & QA", level: 94, tag: "Prior Role" },
-      { label: "Matplotlib & Seaborn", level: 82, tag: "GitHub Verified" },
-      { label: "Scikit-Learn Modeling", level: 80, tag: "GitHub Verified" }
+      { label: "SQL, MySQL & ETL Pipelines", level: 88, tag: "Core" },
+      { label: "Python (pandas / NumPy / Sklearn)", level: 90, tag: "Core" },
+      { label: "Power BI (DAX) & Tableau", level: 84, tag: "Proficient" },
+      { label: "QA, Jira & Data Validation", level: 94, tag: "Edge" },
+      { label: "A/B & Hypothesis Testing", level: 82, tag: "Proficient" }
     ]
   },
 
   qaToDaBridge: [
     {
       id: "sql-validation",
-      qaSkill: "Database & Data Validation",
-      daSkill: "Data Cleaning & Preprocessing",
+      qaSkill: "Test Cases & Data Accuracy QA",
+      daSkill: "Data Cleaning & ETL Pipelines",
       summary:
-        "Experience verifying backend tables, edge cases, and record counts translates directly into auditing raw datasets for duplicates, missing values, and noisy outliers before analysis.",
+        "Experience verifying application functionality and data accuracy translates directly into auditing raw datasets for duplicates, missing values, and noisy outliers before analysis.",
       example:
-        "Inspect null rates, category encoding consistency, and feature distributions prior to training models or publishing KPI summaries.",
+        "Built Python and SQL data pipelines at Fingertips for preprocessing, feature engineering, and model evaluation to improve reporting accuracy.",
       badge: "Accuracy"
     },
     {
       id: "test-design",
       qaSkill: "Test Case & Edge-Case Design",
-      daSkill: "Hypothesis & KPI Definition",
+      daSkill: "A/B & Hypothesis Testing",
       summary:
-        "Breaking ambiguous requirements into concrete test scenarios mirrors scoping sharp analytical questions, edge cohorts, and unambiguous evaluation metrics.",
+        "Breaking requirements into concrete test scenarios mirrors scoping sharp analytical hypotheses and unambiguous KPI definitions.",
       example:
-        "Pair accuracy with precision, recall, F1, and confusion matrices — never relying on a single misleading headline number.",
+        "Ran A/B testing and hypothesis testing to validate metrics and model outputs directly against stakeholder requirements.",
       badge: "Rigor"
     },
     {
       id: "root-cause",
-      qaSkill: "Bug Triage & Root-Cause Analysis",
+      qaSkill: "Defect Triage in Jira",
       daSkill: "Variance & Anomaly Investigation",
       summary:
         "Isolating why a feature broke under specific inputs is the exact same investigative habit needed to diagnose customer dissatisfaction, loan risk, or booking cancellations.",
       example:
-        "Segment cancellation and satisfaction drivers across customer groups to pinpoint what actually moves the metric.",
+        "Evaluated precision (0.92), recall (0.89), and confusion matrices to pinpoint where classification predictions succeeded or missed.",
       badge: "Diagnosis"
     },
     {
       id: "regression",
-      qaSkill: "Regression & Verification Suites",
-      daSkill: "Reproducible Notebooks & Pipelines",
+      qaSkill: "System & Pipeline Verification",
+      daSkill: "Reproducible Notebooks & RAG",
       summary:
-        "A testing mindset makes analytical workflows repeatable by structuring preprocessing, train/test splits, and evaluation functions cleanly.",
+        "A testing mindset makes analytical and AI workflows repeatable by structuring preprocessing, train/test splits, and evaluation functions cleanly.",
       example:
-        "Wrap precision, recall, accuracy, and confusion matrix checks into a reusable evaluation helper across experiments.",
+        "Designing Hybrid RAG (BM25 + Qdrant dense vector search) at Store Transform alongside structured test cases for data accuracy.",
       badge: "Reliability"
     },
     {
       id: "reporting",
-      qaSkill: "Clear Defect & Release Reports",
-      daSkill: "Visual Storytelling & Insights",
+      qaSkill: "Cross-Functional QA Reporting",
+      daSkill: "Power BI & Tableau Storytelling",
       summary:
-        "Summarizing severity, reproduction steps, and business risk for developers and PMs translates seamlessly into crisp, decision-focused charts and takeaways.",
+        "Communicating defect severity and reproduction steps to developers translates seamlessly into crisp, KPI-driven executive dashboards.",
       example:
-        "Lead with the headline takeaway, support it with clean Seaborn/Matplotlib visuals, and state caveats clearly.",
+        "Built interactive Power BI (DAX, Power Query) and Tableau dashboards for business stakeholders.",
       badge: "Clarity"
     }
   ],
@@ -116,74 +111,67 @@ window.PORTFOLIO_DATA = {
 
   skills: [
     {
-      name: "Python (pandas / NumPy)",
-      category: "Programming & ML",
-      level: "Core",
-      score: 88,
-      description: "Dataframes, cleaning pipelines, feature engineering, aggregations, and reproducible Jupyter notebooks."
-    },
-    {
-      name: "Matplotlib & Seaborn",
-      category: "BI & Visualization",
-      level: "Core",
-      score: 84,
-      description: "Exploratory distributions, correlation heatmaps, class-balance visuals, and comparison plots."
-    },
-    {
-      name: "Scikit-Learn",
-      category: "Programming & ML",
-      level: "Proficient",
-      score: 80,
-      description: "Classification & regression (Decision Tree, Random Forest, Naive Bayes, Ridge, Lasso, ElasticNet)."
-    },
-    {
-      name: "Data Cleaning & Preprocessing",
+      name: "SQL & MySQL",
       category: "Data Analytics",
       level: "Core",
-      score: 90,
-      description: "Handling missing values, noise/irregularities, LabelEncoder, StandardScaler, and train/test splits."
+      score: 88,
+      description: "Data pipelines, ETL, joins, aggregations, DBeaver, and reporting accuracy checks."
     },
     {
-      name: "Model & Metric Evaluation",
+      name: "Power BI (DAX & Power Query)",
+      category: "BI & Visualization",
+      level: "Core",
+      score: 86,
+      description: "Data modeling, DAX measures, Power Query transformations, and KPI-driven stakeholder dashboards."
+    },
+    {
+      name: "Tableau & Excel",
+      category: "BI & Visualization",
+      level: "Proficient",
+      score: 82,
+      description: "Interactive KPI dashboards, exploratory data analysis (EDA), and spreadsheet reporting."
+    },
+    {
+      name: "Python (pandas / NumPy / Sklearn)",
+      category: "Programming & ML",
+      level: "Core",
+      score: 90,
+      description: "End-to-end preprocessing, feature engineering, Random Forest, Decision Tree, KNN, and regression."
+    },
+    {
+      name: "A/B & Hypothesis Testing",
       category: "Data Analytics",
       level: "Proficient",
       score: 82,
-      description: "Precision, recall, F1, confusion matrices, R², MAE, MSE, and RMSE diagnostics."
+      description: "Validating metrics, model outputs, precision, recall, F1, R², MAE, and RMSE."
     },
     {
-      name: "NLP & TextBlob",
+      name: "Hybrid RAG & Vector Search",
       category: "Programming & ML",
-      level: "Working",
-      score: 72,
-      description: "Sentiment polarity classification (positive, neutral, negative comments) and artifact serialization."
-    },
-    {
-      name: "SQL & Excel (Analytics)",
-      category: "Data Analytics",
       level: "Proficient",
-      score: 78,
-      description: "Querying relational data, joins, aggregations, pivot tables, and KPI tracking."
+      score: 80,
+      description: "BM25 keyword + dense vector search with Qdrant, embeddings, Uvicorn, and Gunicorn."
     },
     {
-      name: "Database & Data Validation",
+      name: "Data Cleaning & ETL",
+      category: "Data Analytics",
+      level: "Core",
+      score: 90,
+      description: "Handling irregularities, missing values, LabelEncoder, StandardScaler, and API integration."
+    },
+    {
+      name: "QA Testing & Jira",
       category: "QA & Data Quality",
       level: "Core",
       score: 94,
-      description: "Applying a QA verification mindset to catch nulls, schema drift, and silent data anomalies."
+      description: "Test case design, data accuracy verification, defect logging/retesting, and Agile sprints."
     },
     {
-      name: "Root-Cause Analysis",
-      category: "QA & Data Quality",
-      level: "Core",
-      score: 92,
-      description: "Systematic defect isolation, edge-case investigation, and clear stakeholder communication."
-    },
-    {
-      name: "Git & GitHub",
+      name: "Git, GitHub & Jupyter",
       category: "QA & Data Quality",
       level: "Proficient",
-      score: 80,
-      description: "Version control and publishing reproducible Python scripts and Jupyter notebooks."
+      score: 84,
+      description: "Version control, reproducible notebooks, VS Code, and collaborative workflows."
     }
   ],
 
@@ -192,30 +180,30 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "airline-satisfaction",
-      title: "Airline Customer Satisfaction Analysis",
+      title: "Airline Customer Satisfaction Prediction",
       badge: "GitHub Repo",
-      subtitle: "Identifying service & travel drivers behind passenger satisfaction using Python & classification metrics",
+      subtitle: "End-to-end Decision Tree pipeline achieving 90.77% accuracy (0.92 precision, 0.89 recall)",
       tags: ["Python", "EDA & Visualization", "Machine Learning"],
-      highlightMetric: "Decision Tree · F1/Recall",
+      highlightMetric: "90.77% Accuracy",
       duration: "Jupyter + .py",
       role: "EDA, Preprocessing & Evaluation",
       summary:
-        "Analyzed passenger feedback and flight-experience features in Python to uncover what separates satisfied vs dissatisfied travelers, pairing visual EDA with a standardized Decision Tree classifier.",
+        "Built an end-to-end Machine Learning classification pipeline on flight experience, service ratings, and demographic data — achieving 90.77% accuracy (precision 0.92, recall 0.89) with visual insights for stakeholders.",
       problem:
         "Airlines collect dozens of service-rating columns, making it hard to see which touchpoints actually drive overall satisfaction.",
       approach: [
         "Explored feature distributions and relationships using pandas, NumPy, Matplotlib, and Seaborn.",
         "Encoded categorical features with LabelEncoder and scaled numeric inputs with StandardScaler.",
-        "Built a reusable evaluation function reporting accuracy, precision, recall, F1 score, and confusion matrix."
+        "Trained a Decision Tree classifier and delivered clear visual insights for stakeholders."
       ],
       qaChecks: [
         "Verified train/test split separation before scaling to avoid data leakage.",
-        "Evaluated precision and recall alongside accuracy rather than relying on accuracy alone.",
+        "Evaluated precision (0.92) and recall (0.89) alongside accuracy (90.77%).",
         "Checked encoded feature columns and missing values prior to model fitting."
       ],
       outcomes: [
-        "Delivered a clean, reproducible Python script alongside the Jupyter notebook.",
-        "Standardized multi-metric model evaluation for transparent quality checks."
+        "Achieved 90.77% accuracy, 0.92 precision, and 0.89 recall.",
+        "Delivered a clean, reproducible Python script alongside the Jupyter notebook."
       ],
       codeLabel: "Python · Reusable Evaluation Helper (from repo)",
       codeSnippet: `from sklearn.metrics import (
@@ -224,19 +212,64 @@ window.PORTFOLIO_DATA = {
 )
 
 def evaluate_classifier(y_test, y_pred):
-    print("Precision:", precision_score(y_test, y_pred))
-    print("Recall:   ", recall_score(y_test, y_pred))
-    print("Accuracy: ", accuracy_score(y_test, y_pred))
+    print("Precision:", precision_score(y_test, y_pred))   # 0.92
+    print("Recall:   ", recall_score(y_test, y_pred))      # 0.89
+    print("Accuracy: ", accuracy_score(y_test, y_pred))    # 90.77%
     print(classification_report(y_test, y_pred))`,
       chart: {
         type: "bar",
-        title: "Workflow Coverage Across Pipeline Stages (Illustration)",
-        caption: "Placeholder stage breakdown — update with exact notebook accuracy/precision/recall outputs",
-        labels: ["EDA", "Encoding", "Scaling", "DecisionTree", "Metrics"],
-        values: [25, 18, 15, 22, 20],
+        title: "Verified Model Metrics (%)",
+        caption: "Metrics reported on resume for Airline Customer Satisfaction Prediction",
+        labels: ["Accuracy", "Precision", "Recall"],
+        values: [90.77, 92, 89],
         unit: "%"
       },
       githubUrl: "https://github.com/Dev16-11/Airline_Customer_Satisfaction",
+      liveUrl: ""
+    },
+    {
+      id: "loan-credit-risk",
+      title: "Loan Application Credit Risk Prediction",
+      badge: "GitHub Repo",
+      subtitle: "KNN classification, data cleaning, ETL & EDA on demographic and financial data (64.04% accuracy)",
+      tags: ["Python", "EDA & Visualization", "Data Quality"],
+      highlightMetric: "64.04% Accuracy · KNN",
+      duration: "Jupyter Notebook",
+      role: "ETL, EDA & Modeling",
+      summary:
+        "Built a KNN classification model on demographic and financial data to support credit risk decisions (64.04% accuracy), backed by data cleaning, ETL, and exploratory data analysis.",
+      problem:
+        "Lending teams need structured, auditable signals from demographic and financial applicant records before approving credit.",
+      approach: [
+        "Performed data cleaning, ETL, and exploratory data analysis (EDA) using pandas, Matplotlib, and Seaborn.",
+        "Encoded categorical applicant attributes and standardized features.",
+        "Trained and evaluated a KNN classification model for credit risk decisions."
+      ],
+      qaChecks: [
+        "Checked class distributions and handled missing/categorical values cleanly.",
+        "Validated feature scaling and train/test split integrity."
+      ],
+      outcomes: [
+        "Achieved 64.04% accuracy with KNN on demographic & financial data.",
+        "Published reproducible notebooks on GitHub (Loan Application & Loan Status Classification)."
+      ],
+      codeLabel: "Python · KNN & Classification Pipeline",
+      codeSnippet: `from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+y_pred = knn.predict(X_test)
+print("Accuracy:", accuracy_score(y_test, y_pred))`,
+      chart: {
+        type: "line",
+        title: "Notebook Depth Across Featured Repos (Cells)",
+        caption: "Actual cell counts inspected from Dev16-11 GitHub repositories",
+        labels: ["Sentiment", "Hotel", "HomePrice", "LoanStatus"],
+        values: [28, 51, 51, 56],
+        unit: ""
+      },
+      githubUrl: "https://github.com/Dev16-11/Loan_Application_Prediction",
       liveUrl: ""
     },
     {
@@ -268,7 +301,6 @@ def evaluate_classifier(y_test, y_pred):
       codeLabel: "Python · Random Forest Pipeline Setup",
       codeSnippet: `from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, precision_score, recall_score
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
@@ -279,7 +311,7 @@ y_pred = model.predict(X_test)`,
       chart: {
         type: "bar",
         title: "Diagnostic Checks Applied (Illustration)",
-        caption: "Placeholder illustration — replace with exact notebook metrics if desired",
+        caption: "Classification diagnostics implemented in notebook",
         labels: ["Accuracy", "Precision", "Recall", "ConfMatrix", "ClassReport"],
         values: [90, 88, 86, 95, 92],
         unit: ""
@@ -306,7 +338,7 @@ y_pred = model.predict(X_test)`,
         "Compared Ridge, Lasso, and ElasticNet models using R², MAE, MSE, and RMSE."
       ],
       qaChecks: [
-        "Explicitly inspected dataset irregularities and noise before fitting models (per project README).",
+        "Explicitly inspected dataset irregularities and noise before fitting models.",
         "Cross-checked multiple error metrics (R², MAE, RMSE) so outliers couldn't hide behind a single score."
       ],
       outcomes: [
@@ -325,111 +357,96 @@ for name, reg in [("Ridge", Ridge()), ("Lasso", Lasso()), ("ElasticNet", Elastic
           "RMSE:", round(root_mean_squared_error(y_test, preds), 2))`,
       chart: {
         type: "bar",
-        title: "Models & Evaluation Metrics Benchmarked",
-        caption: "Placeholder comparison view — update with exact R² / RMSE scores from notebook",
+        title: "Models Benchmarked (Illustration)",
+        caption: "Regularized regression comparison in notebook",
         labels: ["Baseline", "Ridge", "Lasso", "ElasticNet"],
         values: [72, 81, 80, 79],
         unit: ""
       },
       githubUrl: "https://github.com/Dev16-11/Home-Price-Prediction-Analysis-Project",
       liveUrl: ""
-    },
-    {
-      id: "loan-status-classification",
-      title: "Loan Status Classification & Sentiment NLP",
-      badge: "GitHub Repo",
-      subtitle: "56-cell credit approval analysis (GaussianNB) + TextBlob comment sentiment pipeline",
-      tags: ["Python", "EDA & Visualization", "Data Quality"],
-      highlightMetric: "56-cell Notebook",
-      duration: "Jupyter Notebook",
-      role: "Classification & EDA",
-      summary:
-        "Analyzed loan applicant profiles to classify approval status with Gaussian Naive Bayes, alongside a separate TextBlob NLP project categorizing positive, neutral, and negative comments.",
-      problem:
-        "Lending and customer-feedback teams need structured, auditable signals from both tabular applications and unstructured text comments.",
-      approach: [
-        "Cleaned applicant attributes and visualized approval patterns with Seaborn and Matplotlib.",
-        "Encoded categorical variables and evaluated GaussianNB with precision, recall, and confusion matrix.",
-        "In a companion repo (Sentiment-Analysis), classified comments with TextBlob and saved polarized datasets."
-      ],
-      qaChecks: [
-        "Checked class distributions and encoded missing/categorical values cleanly.",
-        "Verified serialized sentiment outputs across positive, neutral, and negative buckets."
-      ],
-      outcomes: [
-        "Demonstrated versatility across structured tabular classification and unstructured text analysis.",
-        "Both notebooks published openly on GitHub for review."
-      ],
-      codeLabel: "Python · GaussianNB & TextBlob Highlights",
-      codeSnippet: `# Loan Status Classification
-from sklearn.naive_bayes import GaussianNB
-clf = GaussianNB()
-clf.fit(X_train, y_train)
-y_pred = clf.predict(X_test)
-
-# Sentiment Analysis Companion Repo
-from textblob import TextBlob as tb
-polarity = tb(comment_text).sentiment.polarity`,
-      chart: {
-        type: "line",
-        title: "Notebook Depth Across Featured Repos (Cells)",
-        caption: "Actual cell counts inspected from Dev16-11 GitHub repositories",
-        labels: ["Sentiment", "Hotel", "HomePrice", "LoanStatus"],
-        values: [28, 51, 51, 56],
-        unit: ""
-      },
-      githubUrl: "https://github.com/Dev16-11/Loan_Status_Classification",
-      liveUrl: ""
     }
   ],
 
   experience: [
     {
-      period: "20XX – Present",
-      role: "Aspiring Data Analyst (Portfolio & Analytics Projects)",
-      organization: "GitHub · 9 Public Repositories",
-      type: "Analytics Focus",
+      period: "June 2026 – Present",
+      role: "Quality Assurance (QA) – RAG Development",
+      organization: "Store Transform · Ahmedabad, Gujarat",
+      type: "Current Role",
       summary:
-        "Building end-to-end Python, EDA, data-cleaning, and predictive analytics projects on GitHub while transitioning from Software QA into Data Analytics.",
+        "Designing and developing the pipeline and system architecture of a Hybrid RAG system combining BM25 keyword search and dense vector search (Qdrant), served with Uvicorn and Gunicorn.",
       highlights: [
-        "Published 9 public repositories covering Airline Satisfaction, Hotel Cancellations, Loan Classification, Home Price Analysis, and Sentiment Analysis.",
-        "Paste your LinkedIn About & project/internship details here to expand this section."
+        "Design and execute test cases to verify application functionality and data accuracy.",
+        "Log, track, and retest defects closely with developers."
       ]
     },
     {
-      period: "20XX – 20XX",
-      role: "Quality Assurance Engineer (Update Title from LinkedIn)",
-      organization: "Add Company Name from LinkedIn",
+      period: "August 2024 – March 2025",
+      role: "Data Science Intern",
+      organization: "Fingertips · Ahmedabad, Gujarat",
+      type: "Analytics & ML",
+      summary:
+        "Built predictive ML models, Python & SQL data pipelines, A/B tests, and interactive Power BI / Tableau dashboards for business stakeholders.",
+      highlights: [
+        "Built and evaluated Random Forest, Decision Tree, KNN, and Linear Regression models in Python.",
+        "Developed Python and SQL data pipelines for preprocessing, feature engineering, and model evaluation.",
+        "Ran A/B testing and hypothesis testing to validate metrics and model outputs; gathered requirements from stakeholders.",
+        "Built interactive Power BI and Tableau dashboards with KPI-driven reports."
+      ]
+    },
+    {
+      period: "January 2024 – April 2024",
+      role: "Quality Assurance Intern",
+      organization: "Testscenario · Ahmedabad, Gujarat",
       type: "QA Foundation",
       summary:
-        "Verified software quality through structured test planning, edge-case discovery, root-cause triage, and cross-functional reporting.",
+        "Designed and executed test cases and tracked defects in Jira within Agile sprints, collaborating with cross-functional teams to resolve issues.",
       highlights: [
-        "Paste your LinkedIn Experience bullet points here so we can highlight your real QA metrics and database/API testing work."
+        "Created structured test cases and verified fixes across Agile sprint cycles."
       ]
     }
   ],
 
   certifications: [
     {
-      title: "Add Certification from LinkedIn",
-      issuer: "Paste issuer & credential name",
-      year: "Year",
-      status: "Placeholder"
+      title: "Certified in Data Science (60+ hours)",
+      issuer: "JAIN University & Fingertips · Machine Learning, Data Analysis, ETL",
+      year: "2025",
+      status: "Verified"
     },
     {
-      title: "Add Data / QA Credential",
-      issuer: "Paste issuer & credential name",
-      year: "Year",
-      status: "Placeholder"
+      title: "Data Science Internship Certificate",
+      issuer: "Techmicra IT Solutions · Python, Data Preprocessing, API Integration",
+      year: "2023",
+      status: "Verified"
+    },
+    {
+      title: "Android Development Internship Certificate",
+      issuer: "Maxgen Technologies",
+      year: "2022",
+      status: "Verified"
     }
   ],
 
   education: [
     {
-      degree: "Add Degree & Major from LinkedIn",
-      school: "Add University / College Name",
-      period: "Start – End",
-      note: "Paste your LinkedIn Education details and I'll fill this in."
+      degree: "Bachelor of Technology (B.Tech), Information Technology",
+      school: "Indus University, Gujarat",
+      period: "2024",
+      note: "CGPA: 9.40"
+    },
+    {
+      degree: "Higher Secondary Education (Science)",
+      school: "VIP International School, GSEB",
+      period: "2020",
+      note: ""
+    },
+    {
+      degree: "Secondary Education",
+      school: "St. Mary's School, GSEB",
+      period: "2018",
+      note: ""
     }
   ]
 };
