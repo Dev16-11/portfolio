@@ -820,6 +820,49 @@
       });
     }
 
+    // Scroll progress bar
+    const progressEl = document.createElement("div");
+    progressEl.className = "scroll-progress";
+    progressEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(progressEl);
+
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    // Subtle cursor-follow spotlight on cards
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".card, .snapshot-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+
+    // Count-up animation for numeric snapshot tiles
+    document.querySelectorAll(".stat-tile__value").forEach((el) => {
+      const raw = el.textContent.trim();
+      const match = raw.match(/^(\d+(?:\.\d+)?)(%?)$/);
+      if (!match) return;
+      const target = parseFloat(match[1]);
+      const suffix = match[2];
+      const decimals = (match[1].split(".")[1] || "").length;
+      const duration = 900;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+
     // Active nav tracking & scroll reveal
     if ("IntersectionObserver" in window) {
       const revealObserver = new IntersectionObserver(
