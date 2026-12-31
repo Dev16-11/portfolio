@@ -835,14 +835,68 @@
     window.addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
 
-    // Subtle cursor-follow spotlight on cards
+    // Subtle cursor-follow spotlight + 3D tilt on cards
     document.addEventListener("pointermove", (e) => {
       const card = e.target.closest(".card, .snapshot-card");
       if (!card) return;
       const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+      if (card.classList.contains("project-card") || card.classList.contains("snapshot-card")) {
+        const rx = ((y / rect.height) - 0.5) * -5;
+        const ry = ((x / rect.width) - 0.5) * 5;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      }
     });
+
+    document.addEventListener("pointerout", (e) => {
+      const card = e.target.closest(".project-card, .snapshot-card");
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.transform = "";
+      }
+    });
+
+    // Live typing cycle on hero availability badge
+    const availEl = document.getElementById("hero-availability");
+    if (availEl) {
+      const phrases = [
+        "Open to Data Analyst Roles",
+        "QA Rigor × Data Analytics",
+        "SQL · Python · Power BI · RAG"
+      ];
+      let pIdx = 0;
+      let cIdx = phrases[0].length;
+      let deleting = false;
+      const tick = () => {
+        const current = phrases[pIdx];
+        if (!deleting) {
+          cIdx++;
+          availEl.innerHTML = `${escapeHtml(current.slice(0, cIdx))}<span class="typing-cursor" aria-hidden="true"></span>`;
+          if (cIdx >= current.length) {
+            deleting = true;
+            setTimeout(tick, 2200);
+            return;
+          }
+          setTimeout(tick, 48);
+        } else {
+          cIdx--;
+          availEl.innerHTML = `${escapeHtml(current.slice(0, cIdx))}<span class="typing-cursor" aria-hidden="true"></span>`;
+          if (cIdx <= 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tick, 350);
+            return;
+          }
+          setTimeout(tick, 28);
+        }
+      };
+      setTimeout(() => {
+        deleting = true;
+        tick();
+      }, 2400);
+    }
 
     // Count-up animation for numeric snapshot tiles
     document.querySelectorAll(".stat-tile__value").forEach((el) => {

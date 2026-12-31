@@ -1799,6 +1799,26 @@ html[data-theme="dark"] .toast {
   animation: pulseRing 2.6s ease-out infinite;
 }
 
+.snapshot-card,
+.project-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent-bright);
+  margin-left: 3px;
+  vertical-align: -2px;
+  animation: blinkCursor 0.9s steps(2, start) infinite;
+}
+
+@keyframes blinkCursor {
+  to { opacity: 0; }
+}
+
 /* ==========================================================================
    Scroll Reveal
    ========================================================================== */
