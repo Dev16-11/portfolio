@@ -1915,12 +1915,80 @@ html[data-theme="dark"] .toast {
 }
 
 @media (max-width: 560px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   #nav-resume-btn {
     display: none;
+  }
+
+  .container {
+    width: min(100% - 1.25rem, var(--container));
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__cta-row {
+    flex-direction: column;
+  }
+
+  .hero__cta-row .btn {
+    width: 100%;
+  }
+
+  .snapshot-card,
+  .about-story,
+  .bridge-panel,
+  .project-card,
+  .contact-card {
+    padding: 1.15rem;
   }
 
   .snapshot-stats,
   .about-highlights {
     grid-template-columns: 1fr;
+  }
+
+  .contact-link-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .timeline {
+    padding-left: 1.15rem;
+  }
+
+  .timeline-item {
+    padding: 1.1rem;
+  }
+
+  .timeline-item::before {
+    left: -1.15rem;
+  }
+
+  .modal {
+    padding: 0.5rem;
+  }
+
+  .modal__dialog {
+    padding: 1.1rem;
+    max-height: 94vh;
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (hover: none) {
+  .snapshot-card,
+  .project-card {
+    transform: none !important;
   }
 }
