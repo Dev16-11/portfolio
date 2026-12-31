@@ -65,6 +65,16 @@
       <div class="nav-actions">
         <button
           type="button"
+          id="cmd-palette-btn"
+          class="btn btn--sm btn--outline cmd-trigger"
+          title="Open Command Palette (Ctrl+K / Cmd+K)"
+        >
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <button
+          type="button"
           id="recruiter-toggle"
           class="btn btn--sm btn--recruiter"
           aria-pressed="false"
@@ -299,6 +309,78 @@
         <div id="github-repos-grid" class="github-grid">
           <div class="card github-state">Loading public repositories…</div>
         </div>
+
+        <h3 class="subhead" style="margin-top:2rem;">Recent Public Activity</h3>
+        <div id="github-activity-list" class="activity-list">
+          <div class="card github-state">Loading recent public activity…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive API Playground -->
+    <section class="section section--alt" id="api-playground">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Live Explorer</p>
+          <h2>Interactive API Playground</h2>
+          <p class="section-lead">
+            Test real, public unauthenticated <kbd>GET</kbd> endpoints from the GitHub REST API — no private keys exposed.
+          </p>
+        </div>
+
+        <div class="card api-box reveal">
+          <div class="api-controls">
+            <span class="mono-chip">GET</span>
+            <select id="api-endpoint-select" aria-label="Select API endpoint">
+              <option value="https://api.github.com/users/Dev16-11">https://api.github.com/users/Dev16-11</option>
+              <option value="https://api.github.com/users/Dev16-11/repos?sort=updated&amp;per_page=3">https://api.github.com/users/Dev16-11/repos?sort=updated&amp;per_page=3</option>
+              <option value="https://api.github.com/users/Dev16-11/events/public?per_page=3">https://api.github.com/users/Dev16-11/events/public?per_page=3</option>
+            </select>
+            <button type="button" id="api-send-btn" class="btn btn--sm btn--primary">Send Request</button>
+          </div>
+          <pre id="api-response-pre" class="api-response">Click "Send Request" to inspect live JSON response…</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Decision Log -->
+    <section class="section" id="decisions">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Engineering Reasoning</p>
+          <h2>Technical Decision Log</h2>
+          <p class="section-lead">Key architectural and analytical decisions from actual projects, and why they were made.</p>
+        </div>
+        <div id="decision-log-grid" class="decision-grid"></div>
+      </div>
+    </section>
+
+    <!-- Engineering Journal -->
+    <section class="section section--alt" id="journal">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Technical Writing</p>
+          <h2>Engineering Journal</h2>
+          <p class="section-lead">Notes on data quality, model evaluation, and RAG systems (editable placeholders).</p>
+        </div>
+        <div id="journal-grid" class="journal-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Resume Preview -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Curriculum Vitae</p>
+            <h2>Interactive Resume</h2>
+            <p class="section-lead">Preview in-browser or download the PDF directly.</p>
+          </div>
+          <a href="assets/resume.pdf" download class="btn btn--primary">Download PDF</a>
+        </div>
+        <div class="card resume-frame-wrap reveal">
+          <iframe src="assets/resume.pdf" title="Dev Parab Resume PDF" loading="lazy"></iframe>
+        </div>
       </div>
     </section>
 
@@ -412,6 +494,19 @@
 
   <!-- Back to Top -->
   <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>↑</button>
+
+  <!-- Global Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="modal" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-input">
+    <div class="modal__backdrop" data-close-cmd="true"></div>
+    <div class="cmd-dialog" role="document">
+      <div class="cmd-search-row">
+        <span class="mono-chip">⌘K</span>
+        <input id="cmd-input" type="text" placeholder="Search sections, projects, or actions…" autocomplete="off" />
+        <button type="button" id="cmd-close-btn" class="icon-btn" aria-label="Close command palette">×</button>
+      </div>
+      <div id="cmd-results" class="cmd-results" role="listbox"></div>
+    </div>
+  </div>
 
   <!-- Case Study Modal -->
   <div class="modal" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">

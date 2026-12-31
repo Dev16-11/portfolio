@@ -348,5 +348,50 @@ for name, reg in [("Ridge", Ridge()), ("Lasso", Lasso()), ("ElasticNet", Elastic
       period: "2018",
       note: ""
     }
+  ],
+
+  decisionLog: [
+    {
+      project: "Airline Customer Satisfaction Prediction",
+      decision: "Evaluate Precision (0.92), Recall (0.89), and Confusion Matrix alongside Accuracy (90.77%)",
+      reasoning:
+        "Headline accuracy alone can hide false positives or false negatives on imbalanced classes. Wrapping all metrics into a reusable evaluation helper ensures every model run is audited consistently."
+    },
+    {
+      project: "Home Price Prediction & Data Cleaning Study",
+      decision: "Audit & preprocess noisy real-estate records before benchmarking Ridge, Lasso, and ElasticNet",
+      reasoning:
+        "Irregularities and outliers in raw housing listings distort linear coefficients. Cleaning first and cross-checking R², MAE, MSE, and RMSE prevents a single metric from hiding large prediction errors."
+    },
+    {
+      project: "Hybrid RAG System (Store Transform)",
+      decision: "Combine BM25 keyword search with Qdrant dense vector search, served via Uvicorn & Gunicorn",
+      reasoning:
+        "Pure semantic search can miss exact product codes or keywords, while pure keyword search misses intent. Hybrid retrieval balances exact match precision with semantic recall, backed by QA test cases for data accuracy."
+    }
+  ],
+
+  journalEntries: [
+    {
+      title: "Why QA Rigor Makes Data Pipelines More Reliable (Placeholder)",
+      date: "Editable Date",
+      readTime: "4 min read",
+      summary:
+        "Notes on applying test-case thinking — null checks, schema validation, and edge-case auditing — before building dashboards or training ML models."
+    },
+    {
+      title: "Evaluating Classification Models Beyond Accuracy (Placeholder)",
+      date: "Editable Date",
+      readTime: "5 min read",
+      summary:
+        "Lessons from Airline Satisfaction and Loan Credit Risk projects on reading precision, recall, F1, and confusion matrices together."
+    },
+    {
+      title: "Hybrid Search Architecture: BM25 + Qdrant Vector DB (Placeholder)",
+      date: "Editable Date",
+      readTime: "6 min read",
+      summary:
+        "Reflections on designing retrieval pipelines and verifying response accuracy in RAG applications."
+    }
   ]
 };

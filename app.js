@@ -641,6 +641,163 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+     Technical Decision Log, Engineering Journal & GitHub Activity
+     ------------------------------------------------------------------------ */
+  function renderDecisionsAndJournal() {
+    const decGrid = document.getElementById("decision-log-grid");
+    if (decGrid && Array.isArray(data.decisionLog)) {
+      decGrid.innerHTML = data.decisionLog
+        .map((d) => `
+          <article class="card decision-card">
+            <span class="mono-chip" style="justify-self:start">${escapeHtml(d.project)}</span>
+            <h3>${escapeHtml(d.decision)}</h3>
+            <p>${escapeHtml(d.reasoning)}</p>
+          </article>`)
+        .join("");
+    }
+
+    const jGrid = document.getElementById("journal-grid");
+    if (jGrid && Array.isArray(data.journalEntries)) {
+      jGrid.innerHTML = data.journalEntries
+        .map((j) => `
+          <article class="card journal-card">
+            <div class="journal-card__meta">
+              <span>${escapeHtml(j.date)}</span>
+              <span>${escapeHtml(j.readTime)}</span>
+            </div>
+            <h3>${escapeHtml(j.title)}</h3>
+            <p>${escapeHtml(j.summary)}</p>
+          </article>`)
+        .join("");
+    }
+  }
+
+  async function loadGitHubActivity() {
+    const listEl = document.getElementById("github-activity-list");
+    if (!listEl) return;
+    const user = data.githubUsername;
+    try {
+      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=5`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const events = await res.json();
+      if (!Array.isArray(events) || !events.length) {
+        listEl.innerHTML = '<div class="card github-state">No recent public GitHub events found.</div>';
+        return;
+      }
+      listEl.innerHTML = events
+        .map((ev) => `
+          <div class="card activity-item">
+            <span><strong>${escapeHtml(ev.type.replace(/Event$/, ""))}</strong> on <a href="https://github.com/${escapeHtml(ev.repo.name)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright)">${escapeHtml(ev.repo.name)}</a></span>
+            <span class="mono-chip">${new Date(ev.created_at).toLocaleDateString()}</span>
+          </div>`)
+        .join("");
+    } catch (e) {
+      listEl.innerHTML = '<div class="card github-state">Recent public activity unavailable right now.</div>';
+    }
+  }
+
+  function initApiPlayground() {
+    const select = document.getElementById("api-endpoint-select");
+    const btn = document.getElementById("api-send-btn");
+    const pre = document.getElementById("api-response-pre");
+    if (!select || !btn || !pre) return;
+
+    btn.addEventListener("click", async () => {
+      const url = select.value;
+      pre.textContent = `Fetching ${url} ...`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        pre.textContent = JSON.stringify(json, null, 2);
+      } catch (err) {
+        pre.textContent = `Error: ${err.message}. Please try again in a moment.`;
+      }
+    });
+  }
+
+  function initCommandPalette() {
+    const modal = document.getElementById("cmd-modal");
+    const input = document.getElementById("cmd-input");
+    const results = document.getElementById("cmd-results");
+    const openBtn = document.getElementById("cmd-palette-btn");
+    const closeBtn = document.getElementById("cmd-close-btn");
+    if (!modal || !input || !results) return;
+
+    let selectedIdx = 0;
+    const actions = [
+      { label: "Jump to Terminal", cat: "Section", run: () => location.hash = "#terminal" },
+      { label: "Jump to Projects", cat: "Section", run: () => location.hash = "#projects" },
+      { label: "Jump to Skills", cat: "Section", run: () => location.hash = "#skills" },
+      { label: "Jump to GitHub Dashboard", cat: "Section", run: () => location.hash = "#github" },
+      { label: "Jump to API Playground", cat: "Section", run: () => location.hash = "#api-playground" },
+      { label: "Jump to Technical Decision Log", cat: "Section", run: () => location.hash = "#decisions" },
+      { label: "Jump to Engineering Journal", cat: "Section", run: () => location.hash = "#journal" },
+      { label: "Jump to Resume Preview", cat: "Section", run: () => location.hash = "#resume" },
+      { label: "Jump to Contact", cat: "Section", run: () => location.hash = "#contact" },
+      { label: "Toggle Recruiter Mode", cat: "Mode", run: () => toggleRecruiterMode() },
+      { label: "Toggle Dark / Light Theme", cat: "Theme", run: () => document.getElementById("theme-toggle")?.click() },
+      { label: "Open GitHub Profile", cat: "External", run: () => window.open(data.profile.socials[0].url, "_blank", "noopener") },
+      { label: "Download Resume PDF", cat: "Action", run: () => { const a = document.createElement("a"); a.href = data.profile.resumeUrl; a.download = ""; a.click(); } },
+      ...data.projects.map((p) => ({
+        label: `Case Study: ${p.title}`,
+        cat: "Project",
+        run: () => openProjectModal(p.id, openBtn)
+      }))
+    ];
+
+    const renderList = () => {
+      const q = input.value.trim().toLowerCase();
+      const filtered = q ? actions.filter((a) => a.label.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q)) : actions;
+      if (!filtered.length) {
+        results.innerHTML = '<div class="cmd-item">No matching commands</div>';
+        return;
+      }
+      if (selectedIdx >= filtered.length) selectedIdx = 0;
+      results.innerHTML = filtered
+        .map((item, idx) => `<button type="button" class="cmd-item ${idx === selectedIdx ? "is-selected" : ""}" data-cmd-idx="${idx}"><span>${escapeHtml(item.label)}</span><span class="cmd-item__cat">${escapeHtml(item.cat)}</span></button>`)
+        .join("");
+
+      results.querySelectorAll("[data-cmd-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.getAttribute("data-cmd-idx"))];
+          closeCmd();
+          item?.run();
+        });
+      });
+    };
+
+    const openCmd = () => {
+      modal.hidden = false;
+      input.value = "";
+      selectedIdx = 0;
+      renderList();
+      input.focus();
+    };
+    const closeCmd = () => { modal.hidden = true; };
+
+    openBtn?.addEventListener("click", openCmd);
+    closeBtn?.addEventListener("click", closeCmd);
+    document.querySelector("[data-close-cmd='true']")?.addEventListener("click", closeCmd);
+    input.addEventListener("input", () => { selectedIdx = 0; renderList(); });
+
+    input.addEventListener("keydown", (e) => {
+      const items = results.querySelectorAll("[data-cmd-idx]");
+      if (e.key === "ArrowDown") { e.preventDefault(); selectedIdx = (selectedIdx + 1) % Math.max(1, items.length); renderList(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); selectedIdx = (selectedIdx - 1 + Math.max(1, items.length)) % Math.max(1, items.length); renderList(); }
+      else if (e.key === "Enter") { e.preventDefault(); items[selectedIdx]?.click(); }
+      else if (e.key === "Escape") { closeCmd(); }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        modal.hidden ? openCmd() : closeCmd();
+      }
+    });
+  }
+
   renderHero();
   startHeroTyping();
   renderRecruiterMode();
@@ -650,6 +807,10 @@
   renderSkillFilters();
   renderSkills();
   renderTimelineAndContact();
+  renderDecisionsAndJournal();
   loadGitHubRepos();
+  loadGitHubActivity();
+  initApiPlayground();
+  initCommandPalette();
   wireInteractions();
 })();
