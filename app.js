@@ -697,26 +697,6 @@
     }
   }
 
-  function initApiPlayground() {
-    const select = document.getElementById("api-endpoint-select");
-    const btn = document.getElementById("api-send-btn");
-    const pre = document.getElementById("api-response-pre");
-    if (!select || !btn || !pre) return;
-
-    btn.addEventListener("click", async () => {
-      const url = select.value;
-      pre.textContent = `Fetching ${url} ...`;
-      try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        pre.textContent = JSON.stringify(json, null, 2);
-      } catch (err) {
-        pre.textContent = `Error: ${err.message}. Please try again in a moment.`;
-      }
-    });
-  }
-
   function initCommandPalette() {
     const modal = document.getElementById("cmd-modal");
     const input = document.getElementById("cmd-input");
@@ -731,7 +711,6 @@
       { label: "Jump to Projects", cat: "Section", run: () => location.hash = "#projects" },
       { label: "Jump to Skills", cat: "Section", run: () => location.hash = "#skills" },
       { label: "Jump to GitHub Dashboard", cat: "Section", run: () => location.hash = "#github" },
-      { label: "Jump to API Playground", cat: "Section", run: () => location.hash = "#api-playground" },
       { label: "Jump to Technical Decision Log", cat: "Section", run: () => location.hash = "#decisions" },
       { label: "Jump to Engineering Journal", cat: "Section", run: () => location.hash = "#journal" },
       { label: "Jump to Resume Preview", cat: "Section", run: () => location.hash = "#resume" },
@@ -810,7 +789,6 @@
   renderDecisionsAndJournal();
   loadGitHubRepos();
   loadGitHubActivity();
-  initApiPlayground();
   initCommandPalette();
   wireInteractions();
 })();
